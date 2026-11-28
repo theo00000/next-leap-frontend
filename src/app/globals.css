@@ -1,26 +1,69 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme static {
+  --color-primary: #ffa500;
+  --color-primary-shadow: #b36d00;
+  --color-secondary: #0057ff;
+  --color-aqua: #00b5d8;
+  --color-foreground: #101828;
+  --color-muted-foreground: #555555;
+  --color-surface: #ffffff;
+  --color-surface-hero: #f8fbff;
+  --color-border: #ebf2ff;
+  --color-input-border: #e2e8f0;
+  /* Provisional boundary for controls whose outline identifies the hit area. */
+  --color-control-border: #7b8799;
+  --color-danger: #fb2c36;
+  --color-match-surface: #ffefd7;
+
+  --radius-control: 0.5rem;
+  --radius-primary: 0.75rem;
+  --radius-card: 1rem;
+  --container-content: 80rem;
+
+  --text-hero: 4rem;
+  --text-hero-mobile: 2.25rem;
+  --text-section: 2.25rem;
+  --text-section-mobile: 1.75rem;
+  --text-card-title: 1.5rem;
+  --text-lead: 1.25rem;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-background: var(--color-surface);
+  --color-on-primary: var(--color-foreground);
+  --color-on-secondary: var(--color-surface);
+  --color-competition: var(--color-secondary);
+  --color-on-competition: var(--color-surface);
+  --color-scholarship: var(--color-primary);
+  --color-on-scholarship: var(--color-foreground);
+  --color-upskilling: var(--color-aqua);
+  --color-on-upskilling: var(--color-foreground);
+  --color-on-danger: var(--color-foreground);
+  --color-focus-ring: var(--color-secondary);
+
+  --shadow-tactile: 0 4px 0 0 var(--color-primary-shadow);
+  --shadow-tactile-secondary: 0 4px 0 0 var(--color-secondary);
+  --shadow-floating: 0 8px 24px -4px color-mix(in srgb, var(--color-foreground) 8%, transparent);
+
+  --font-heading: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-plus-jakarta-sans), ui-sans-serif, system-ui, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html {
+    color-scheme: light;
   }
-}
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  body {
+    @apply bg-background font-sans text-foreground;
+  }
+
+  :where(h1, h2, h3, h4, h5, h6) {
+    @apply font-heading;
+  }
+
+  :where(:focus-visible) {
+    @apply outline-2 outline-offset-2 outline-focus-ring;
+  }
 }
