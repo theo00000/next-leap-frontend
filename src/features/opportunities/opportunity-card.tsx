@@ -1,0 +1,76 @@
+import type { ReactNode } from "react";
+import { ButtonLink } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
+import type { Opportunity } from "./model";
+import {
+  OpportunityDeadline,
+  OpportunityPoster,
+  OpportunityPricing,
+  opportunityMetadata,
+} from "./opportunity-summary";
+import { getDisplayPrice, getRegistrationState, isPublicOpportunity } from "./presentation";
+import "./opportunity-card.css";
+
+type OpportunityCardProps = {
+  opportunity: Opportunity;
+  now: number;
+  mode?: "public" | "preview";
+  recommendation?: string;
+  bookmark?: ReactNode;
+};
+
+const cardPosterSizes =
+  "(min-width: 80rem) 22rem, (min-width: 64rem) 30vw, (min-width: 48rem) 45vw, calc(100vw - 4rem)";
+
+export function OpportunityCard({
+  opportunity,
+  now,
+  mode = "public",
+  recommendation,
+  bookmark,
+}: OpportunityCardProps) {
+  if (mode === "public" && !isPublicOpportunity(opportunity, now)) return null;
+
+  const registration = getRegistrationState(opportunity, now);
+  const price = getDisplayPrice(opportunity, now);
+
+  return (
+    <article className="opportunity-card h-full min-w-0">
+      <Card className="opportunity-card-content flex h-full min-w-0 flex-col">
+        <div className="mb-4">
+          <OpportunityPoster opportunity={opportunity} registration={registration} sizes={cardPosterSizes} />
+        </div>
+        <p className="mb-1 text-sm font-semibold text-muted-foreground wrap-anywhere">{opportunityMetadata(opportunity)}</p>
+        <h3 className="mb-1 line-clamp-2 text-xl leading-tight font-bold wrap-anywhere">{opportunity.title}</h3>
+        <p className="mb-4 text-sm text-muted-foreground wrap-anywhere">{opportunity.organizer}</p>
+        <div className="opportunity-card-deadline mt-auto mb-2 [&_time]:block">
+          <OpportunityDeadline deadline={opportunity.registrationDeadline} />
+        </div>
+        <div className="min-w-0 wrap-anywhere">
+          <OpportunityPricing
+            price={price}
+            funding={opportunity.category === "scholarship" ? opportunity.funding : undefined}
+          />
+        </div>
+        <div className="min-w-0 wrap-anywhere">
+          {opportunity.isDemo && <p className="mt-2 text-xs font-semibold text-muted-foreground">Peluang contoh</p>}
+          {mode === "public" && recommendation && (
+            <p className="mt-4 rounded-control bg-match-surface px-3 py-2 text-sm text-foreground">{recommendation}</p>
+          )}
+        </div>
+        {mode === "public" && (
+          <div className="mt-4 flex flex-wrap items-center gap-2 pb-1">
+            <ButtonLink
+              className="min-w-0 flex-1"
+              href={`/opportunities/${encodeURIComponent(opportunity.id)}`}
+              aria-label={`Lihat detail ${opportunity.title}`}
+            >
+              Lihat detail
+            </ButtonLink>
+            {bookmark}
+          </div>
+        )}
+      </Card>
+    </article>
+  );
+}

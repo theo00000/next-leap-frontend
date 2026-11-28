@@ -20,7 +20,7 @@ export type ButtonProps = ComponentPropsWithRef<"button"> &
 export type ButtonLinkProps = ComponentPropsWithRef<typeof Link> &
   ButtonStyleProps;
 
-function buttonClassName(
+export function buttonClassName(
   variant: keyof typeof buttonVariants,
   className?: string,
 ) {

@@ -1,0 +1,30 @@
+@media (width >= 48rem) {
+  @supports (grid-template-rows: subgrid) {
+    .opportunity-card-grid {
+      --opportunity-card-rows: 8;
+      row-gap: 0;
+      margin-block-end: calc(-1 * var(--opportunity-card-row-gap, 1.5rem));
+    }
+
+    .opportunity-card-grid > li,
+    .opportunity-card-grid .opportunity-card,
+    .opportunity-card-grid .opportunity-card-content {
+      display: grid;
+      height: auto;
+      grid-row: span var(--opportunity-card-rows);
+      grid-template-rows: subgrid;
+    }
+
+    .opportunity-card-grid > li {
+      padding-block-end: var(--opportunity-card-row-gap, 1.5rem);
+    }
+
+    .opportunity-card-grid .opportunity-card-content {
+      align-items: start;
+    }
+
+    .opportunity-card-grid .opportunity-card-deadline {
+      margin-block-start: 0;
+    }
+  }
+}
