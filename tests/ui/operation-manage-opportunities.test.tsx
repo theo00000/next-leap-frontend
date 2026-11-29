@@ -97,7 +97,7 @@ describe("Operation demo management", () => {
 
     render(<OperationManageOpportunities />);
 
-    const deleteButton = screen.getByRole("button", { name: "Hapus", exact: true });
+    const deleteButton = screen.getByRole("button", { name: "Hapus" });
     await user.click(deleteButton);
     const confirmation = within(screen.getByRole("group", { name: `Hapus peluang #${id}?` }));
     const cancel = confirmation.getByRole("button", { name: "Batal" });
@@ -109,7 +109,7 @@ describe("Operation demo management", () => {
     expect(screen.queryByRole("group", { name: `Hapus peluang #${id}?` })).not.toBeInTheDocument();
 
     await user.click(deleteButton);
-    await user.click(screen.getByRole("button", { name: "Hapus peluang", exact: true }));
+    await user.click(screen.getByRole("button", { name: "Hapus peluang" }));
     expect(screen.getByRole("heading", { name: "Belum ada peluang demo" })).toBeVisible();
     expect(screen.getByRole("heading", { name: "Kelola Data Peluang" })).toHaveFocus();
     expect(readOperationDemo().audit[0]).toMatchObject({ action: "delete", opportunityId: id });
