@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import type { ReactNode } from "react";
 import { NextLeapWordmark } from "@/components/next-leap-wordmark";
-import { Button, ButtonLink } from "@/components/ui/button";
+import { ButtonLink } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Container } from "@/components/ui/container";
 import { setOperationDemoAccess, useOperationDemoAccess } from "./demo-access";
@@ -17,12 +17,10 @@ const menu = [
   { href: "/operation/demo/audit-trail", label: "Audit Trail" },
 ];
 
-function OperationNavigation() {
-  const pathname = usePathname();
-
+function OperationNavigation({ pathname }: { pathname: string }) {
   return (
-    <nav aria-label="Navigasi demo Operation" className="border-b border-border pb-4 lg:rounded-card lg:border lg:bg-surface lg:p-3">
-      <ul role="list" className="flex flex-wrap gap-1.5 lg:flex-col">
+    <nav aria-label="Navigasi demo Operation" className="min-w-0 border-b border-border pb-2 lg:sticky lg:top-5 lg:rounded-card lg:border lg:bg-surface lg:p-2">
+      <ul role="list" className="grid grid-cols-2 gap-1 sm:flex sm:flex-wrap lg:flex-col">
         {menu.map(({ href, label }) => {
           const current = pathname === href ? "page" : href !== dashboard && pathname.startsWith(`${href}/`) ? "location" : undefined;
 
@@ -31,7 +29,7 @@ function OperationNavigation() {
               <Link
                 href={href}
                 aria-current={current}
-                className={`flex min-h-11 items-center rounded-control px-3 text-sm font-bold underline-offset-4 hover:underline focus-visible:underline ${current ? "bg-match-surface text-foreground" : "text-muted-foreground hover:bg-surface-hero"}`}
+                className={`flex min-h-11 items-center rounded-control border-s-2 px-2.5 py-1 text-sm font-semibold underline-offset-4 hover:underline focus-visible:underline ${current ? "border-primary bg-match-surface text-foreground" : "border-transparent text-muted-foreground hover:bg-surface focus-visible:bg-surface lg:hover:bg-surface-hero"}`}
               >
                 {label}
               </Link>
@@ -46,6 +44,8 @@ function OperationNavigation() {
 export function OperationDemoShell({ children }: { children: ReactNode }) {
   const access = useOperationDemoAccess();
   const router = useRouter();
+  const pathname = usePathname();
+  const editing = pathname.startsWith("/operation/demo/input/");
 
   if (access !== "active") {
     return (
@@ -71,29 +71,36 @@ export function OperationDemoShell({ children }: { children: ReactNode }) {
         Lewati ke konten
       </a>
       <header className="border-b border-border bg-surface">
-        <div className="mx-auto flex w-full max-w-content flex-wrap items-center justify-between gap-x-5 gap-y-2 px-4 py-3 md:px-8">
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
-            <Link href={dashboard} className="inline-flex rounded-control" aria-label="Dashboard Next Leap"><NextLeapWordmark /></Link>
-            <div>
-              <p className="text-sm font-bold">Mode demo Operation</p>
-              <p className="text-xs text-muted-foreground">Data fiktif di peramban ini</p>
-            </div>
+        <div className="mx-auto grid w-full max-w-content grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 px-4 py-2 sm:grid-cols-[auto_minmax(0,1fr)_auto] sm:gap-x-4 md:px-8">
+          <Link href={dashboard} className="col-start-1 row-start-1 inline-flex w-fit rounded-control" aria-label="Dashboard Next Leap"><NextLeapWordmark /></Link>
+          <div className="col-span-2 col-start-1 row-start-2 flex min-w-0 flex-wrap items-baseline gap-x-2 sm:col-span-1 sm:col-start-2 sm:row-start-1">
+            <p className="text-sm font-bold">Mode demo Operation</p>
+            <p className="text-xs text-muted-foreground">Data fiktif di peramban ini</p>
           </div>
-          <Button
-            variant="secondary"
+          <button
+            type="button"
             onClick={() => {
               setOperationDemoAccess(false);
               router.replace("/operation/login");
             }}
-            className="px-4"
+            className="col-start-2 row-start-1 inline-flex min-h-11 items-center justify-self-end rounded-control px-3 text-sm font-semibold text-secondary underline-offset-4 hover:bg-surface-hero hover:underline focus-visible:underline sm:col-start-3"
           >
             Keluar demo
-          </Button>
+          </button>
         </div>
       </header>
-      <div className="mx-auto grid w-full max-w-content gap-5 px-4 py-5 md:px-8 md:py-7 lg:grid-cols-[13rem_minmax(0,1fr)] lg:items-start lg:gap-6">
-        <OperationNavigation />
-        <main id="operation-content" tabIndex={-1} className="min-w-0">{children}</main>
+      <div className="mx-auto grid w-full max-w-content gap-4 px-4 py-3 md:px-8 md:py-5 lg:grid-cols-[12rem_minmax(0,1fr)] lg:items-start lg:gap-6">
+        <OperationNavigation pathname={pathname} />
+        <main id="operation-content" tabIndex={-1} className="min-w-0">
+          {editing && (
+            <nav aria-label="Jejak navigasi Operation" className="mb-2 flex flex-wrap items-center gap-x-2 text-sm">
+              <Link href="/operation/demo/input" className="inline-flex min-h-10 items-center rounded-control font-semibold text-secondary underline underline-offset-4">Input Peluang</Link>
+              <span aria-hidden="true">/</span>
+              <span aria-current="page" className="text-muted-foreground">Edit peluang</span>
+            </nav>
+          )}
+          {children}
+        </main>
       </div>
     </div>
   );

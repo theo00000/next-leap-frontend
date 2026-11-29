@@ -38,7 +38,9 @@ const deadlineOptions = {
 type DeadlineFilter = keyof typeof deadlineOptions;
 
 const filterControlClassName =
-  "scroll-mx-4 data-[active=true]:inset-ring-2 data-[active=true]:inset-ring-primary";
+  "scroll-mx-4 text-sm data-[active=true]:bg-match-surface data-[active=true]:inset-ring-2 data-[active=true]:inset-ring-primary";
+
+const filterFieldClassName = "w-40 shrink-0 md:w-auto md:min-w-0 md:max-w-56 md:flex-1";
 
 function matchesDeadline(status: ListingCard["status"], filter: DeadlineFilter) {
   if (filter === "all") return true;
@@ -76,10 +78,10 @@ export function ListingFilters({
         aria-label="Filter peluang"
         className="sticky top-0 z-10 border-b border-border bg-surface shadow-floating md:static md:shadow-none"
       >
-        <div className="overflow-x-auto overscroll-x-contain">
-          <Container className="flex items-end gap-3 py-3 md:flex-wrap">
+        <div className="overflow-x-auto overscroll-x-contain md:overflow-visible">
+          <Container className="flex items-end gap-3 py-3">
             {filters.map(({ attribute, label, options }) => (
-              <div key={attribute} className="w-44 shrink-0">
+              <div key={attribute} className={filterFieldClassName}>
                 <Select
                   label={label}
                   value={selected[attribute] ?? ""}
@@ -99,7 +101,7 @@ export function ListingFilters({
                 </Select>
               </div>
             ))}
-            <div className="w-44 shrink-0">
+            <div className={filterFieldClassName}>
               <Select
                 label="Status tenggat"
                 value={deadline}
@@ -117,10 +119,10 @@ export function ListingFilters({
           </Container>
         </div>
       </section>
-      <Container className="pt-4 md:pt-5 max-md:[&_:is(a,button)]:scroll-mt-28">
+      <Container className="pt-3 md:pt-4 max-md:[&_:is(a,button)]:scroll-mt-28">
         <h2 className="sr-only">Daftar peluang</h2>
-        <div className="mb-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
-          <p role="status" aria-atomic="true" className="font-semibold text-muted-foreground">
+        <div className="mb-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
+          <p role="status" aria-atomic="true" className="text-sm font-semibold text-muted-foreground">
             {filteredCards.length} peluang
           </p>
           <button
@@ -135,7 +137,7 @@ export function ListingFilters({
           <ul
             role="list"
             aria-label="Daftar peluang"
-            className="opportunity-card-grid grid min-w-0 gap-6 md:grid-cols-2 lg:grid-cols-3"
+            className="opportunity-card-grid grid min-w-0 gap-5 md:grid-cols-2 md:gap-6 lg:grid-cols-3"
           >
             {filteredCards.map(({ id, card }) => (
               <li key={id} className="min-w-0">

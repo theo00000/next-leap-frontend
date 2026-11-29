@@ -24,6 +24,7 @@ import {
   type OpportunityDraft,
 } from "./opportunity-draft";
 import { OperationPosterField } from "./operation-poster-field";
+import "./operation-opportunity-form.css";
 
 type DraftTextField = Exclude<{
   [Key in keyof OpportunityDraft]: OpportunityDraft[Key] extends string ? Key : never;
@@ -43,8 +44,8 @@ const eventLabels = {
 
 function FormSection({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <Card className="grid min-w-0 gap-4 p-4 sm:p-5">
-      <h2 className="text-xl font-bold">{title}</h2>
+    <Card className="grid min-w-0 gap-3.5 p-4 sm:p-5">
+      <h2 className="border-b border-border pb-2 font-heading text-lg font-bold">{title}</h2>
       {children}
     </Card>
   );
@@ -62,7 +63,7 @@ function ChoiceGroup({ name, label, required, options, values, error, onChange }
   return (
     <fieldset className="min-w-0" aria-describedby={error ? `${name}-error` : undefined}>
       <legend className="text-sm font-semibold">{label}{required && " (wajib)"}</legend>
-      <div className="grid gap-x-4 sm:grid-cols-2">
+      <div className="grid items-start gap-x-4 sm:grid-cols-2">
         {options.map((value, index) => (
           <Checkbox
             key={value}
@@ -78,7 +79,7 @@ function ChoiceGroup({ name, label, required, options, values, error, onChange }
           />
         ))}
       </div>
-      {error && <p id={`${name}-error`} className="text-sm font-semibold">{error}</p>}
+      {error && <p id={`${name}-error`} className="border-s-2 border-danger ps-2 text-sm font-semibold">{error}</p>}
     </fieldset>
   );
 }
@@ -165,27 +166,34 @@ export function OperationOpportunityForm({
 
   return (
     <form ref={form} aria-label="Input peluang demo" noValidate onSubmit={publish}>
-      <div className="rounded-card border border-border bg-surface p-4 sm:p-5">
-        <div className="flex flex-wrap items-start justify-between gap-4">
+      <div className="border-b border-border pb-3">
+        <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-3">
           <div className="min-w-0 max-w-2xl">
-            <h1 className="text-section-mobile leading-tight font-bold md:text-section">{editing ? "Edit Data Peluang" : "Input Data Peluang Baru"}</h1>
-            <p className="mt-2 text-sm text-muted-foreground">Gunakan informasi fiktif. Draf dan penerbitan demo berlaku di peramban ini.</p>
+            <h1 className="text-section-mobile leading-tight font-bold md:text-[2rem]">{editing ? "Edit Data Peluang" : "Input Data Peluang Baru"}</h1>
+            <p className="mt-1.5 text-sm text-muted-foreground">Gunakan informasi fiktif. Draf dan penerbitan demo berlaku di peramban ini.</p>
           </div>
-          <div className="flex flex-wrap gap-3">
-            {allowDraftSave && <Button variant="secondary" disabled={posterPending} onClick={saveDraft}>Simpan Draf</Button>}
-            <Button type="submit" disabled={posterPending}>{publishLabel}</Button>
+          <div className="flex flex-wrap gap-2.5">
+            {allowDraftSave && <Button variant="secondary" disabled={posterPending} onClick={saveDraft} className="max-sm:px-3 max-sm:text-sm">Simpan Draf</Button>}
+            <Button type="submit" disabled={posterPending} className="max-sm:px-3 max-sm:text-sm">{publishLabel}</Button>
           </div>
         </div>
-        <a href="#operation-preview" className="mt-3 inline-flex min-h-11 items-center text-sm font-semibold text-secondary underline lg:hidden">Lihat pratinjau kartu</a>
-        {notice && <p role={notice.error ? "alert" : "status"} className="mt-4 text-sm font-semibold">{notice.text}</p>}
+        <a href="#operation-preview" className="mt-2 inline-flex min-h-11 items-center rounded-control text-sm font-semibold text-secondary underline underline-offset-4 lg:hidden">Lihat pratinjau kartu</a>
+        {notice && (
+          <p role={notice.error ? "alert" : "status"} className={`mt-3 rounded-control border-s-2 px-3 py-2 text-sm font-semibold ${notice.error ? "border-danger bg-danger/5" : "border-secondary bg-secondary/5"}`}>
+            {notice.text}
+          </p>
+        )}
       </div>
 
-      <div className="grid min-w-0 gap-6 py-5 lg:grid-cols-[minmax(0,1fr)_minmax(17rem,23rem)] lg:items-start">
-        <div className="grid min-w-0 gap-5">
+      <div className="grid min-w-0 gap-5 py-4 lg:grid-cols-[minmax(0,1fr)_minmax(16rem,19rem)] lg:items-start xl:gap-6">
+        <div className="operation-form-fields grid min-w-0 gap-4">
+          <p className="text-sm text-muted-foreground">Kolom bertanda * wajib untuk terbit.</p>
           <FormSection title="Informasi peluang">
-            <Input label="Judul resmi program" required maxLength={MAX_TITLE_LENGTH} hint={`${draft.title.length}/${MAX_TITLE_LENGTH} karakter`} {...field("title")} />
-            <Input label="Penyelenggara" required {...field("organizer")} />
-            <div className="grid gap-4 sm:grid-cols-2">
+            <div className="grid items-start gap-3.5 sm:grid-cols-2">
+              <Input label="Judul resmi program" required maxLength={MAX_TITLE_LENGTH} hint={`${draft.title.length}/${MAX_TITLE_LENGTH} karakter`} {...field("title")} />
+              <Input label="Penyelenggara" required {...field("organizer")} />
+            </div>
+            <div className="grid items-start gap-3.5 sm:grid-cols-2">
               <Select
                 label="Kategori"
                 name="category"
@@ -211,7 +219,7 @@ export function OperationOpportunityForm({
             {competition && <ChoiceGroup name="themes" label="Tema" required options={DRAFT_THEMES} values={draft.themes} error={errors.themes} onChange={(value) => update("themes", value)} />}
             {upskilling && (
               <>
-                <div className="grid gap-4 sm:grid-cols-2">
+                <div className="grid items-start gap-3.5 sm:grid-cols-2">
                   <Select label="Bidang kompetensi" required {...field("competency")}>
                     <option value="">Pilih kompetensi</option>
                     {DRAFT_COMPETENCIES.map((option) => <option key={option}>{option}</option>)}
@@ -257,7 +265,7 @@ export function OperationOpportunityForm({
           {!upskilling && (
             <FormSection title="Kriteria kelayakan">
               <ChoiceGroup name="educationLevels" label="Jenjang yang diterima" required={scholarship} options={DRAFT_EDUCATION_LEVELS} values={draft.educationLevels} error={errors.educationLevels} onChange={(value) => update("educationLevels", value)} />
-              <div className="grid gap-4 sm:grid-cols-2">
+              <div className="grid items-start gap-3.5 sm:grid-cols-2">
                 <Select label="Semester (opsional)" {...field("semester")}>
                   <option value="">Tanpa batasan semester</option>
                   {DRAFT_SEMESTERS.map((option) => <option key={option}>{option}</option>)}
@@ -267,7 +275,7 @@ export function OperationOpportunityForm({
                 <Input label="Minat (opsional)" hint="Pisahkan dengan koma jika lebih dari satu." {...field("eligibilityInterests")} />
               </div>
               {competition && (
-                <div className="grid gap-4 sm:grid-cols-2">
+                <div className="grid items-start gap-3.5 sm:grid-cols-2">
                   <Select label="Jenis peserta (opsional)" {...field("participantType")}>
                     <option value="">Tanpa batasan jenis peserta</option>
                     <option>Individu</option>
@@ -280,7 +288,7 @@ export function OperationOpportunityForm({
           )}
 
           <FormSection title="Timeline kegiatan">
-            <div className="grid gap-4 sm:grid-cols-2">
+            <div className="grid items-start gap-3.5 sm:grid-cols-2">
               <Input label={upskilling ? "Tanggal buka pendaftaran (opsional)" : "Tanggal buka pendaftaran"} type="date" required={!upskilling} {...field("registrationOpensAt")} />
               <Input label="Batas akhir registrasi" type="date" required={!upskilling} hint={upskilling ? "Jika kosong, gunakan tanggal pelaksanaan." : undefined} {...field("registrationDeadline")} />
               <Input label={eventLabels[category]} type="date" required={!scholarship} {...field("eventDate")} />
@@ -288,7 +296,7 @@ export function OperationOpportunityForm({
             {competition && (
               <fieldset className="min-w-0 space-y-3">
                 <legend className="text-sm font-semibold">Tahapan seleksi (opsional)</legend>
-                {errors.stages && <p id="stages-error" className="text-sm font-semibold">{errors.stages}</p>}
+                {errors.stages && <p id="stages-error" className="border-s-2 border-danger ps-2 text-sm font-semibold">{errors.stages}</p>}
                 {draft.stages.map((stage, index) => (
                   <div key={index} className="grid items-end gap-3 rounded-control border border-border p-3 sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto]">
                     <Input label={`Nama tahap ${index + 1}`} name="stages" value={stage.label} aria-invalid={errors.stages ? true : undefined} aria-describedby={errors.stages ? "stages-error" : undefined} onChange={(event) => {
@@ -310,7 +318,7 @@ export function OperationOpportunityForm({
           {!scholarship && (
             <FormSection title="Biaya pendaftaran">
               <Input label="Biaya reguler (Rp)" type="number" min={0} step={1} required hint="Masukkan 0 jika gratis." {...field("regularPrice")} />
-              <div className="grid gap-4 sm:grid-cols-2">
+              <div className="grid items-start gap-3.5 sm:grid-cols-2">
                 <Input label="Harga early bird (Rp)" type="number" min={0} step={1} {...field("earlyBirdPrice")} />
                 <Input label="Batas early bird" type="date" required={needsEarlyBirdDate} {...field("earlyBirdEndsAt")} />
               </div>
@@ -334,8 +342,8 @@ export function OperationOpportunityForm({
           </FormSection>
         </div>
 
-        <aside aria-labelledby="operation-preview" className="min-w-0 space-y-3 lg:sticky lg:top-4">
-          <h2 id="operation-preview" tabIndex={-1} className="scroll-mt-4 text-xl font-bold">Pratinjau kartu</h2>
+        <aside aria-labelledby="operation-preview" className="w-full min-w-0 space-y-2 md:max-w-sm lg:sticky lg:top-5 lg:max-w-none">
+          <h2 id="operation-preview" tabIndex={-1} className="scroll-mt-5 text-lg font-bold">Pratinjau kartu</h2>
           <OpportunityCard opportunity={preview} now={now ?? openedAt} mode="preview" previewMetadata={previewMetadata} />
         </aside>
       </div>

@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useRef } from "react";
 import { Badge } from "@/components/ui/badge";
-import { Button, ButtonLink } from "@/components/ui/button";
+import { ButtonLink } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Container } from "@/components/ui/container";
 import { CATEGORY_LABELS, type PublicOpportunity } from "@/features/opportunities/model";
@@ -35,7 +35,7 @@ function SavedReadiness({ opportunity, profile }: { opportunity: PublicOpportuni
   ].filter(({ items }) => items.length > 0);
 
   return (
-    <div className="space-y-1">
+    <div className="min-w-0 space-y-2 rounded-control bg-surface-hero px-3 py-2.5">
       <h3 className="text-sm font-bold">Kesiapan pendaftaran</h3>
       {!criteria.length && <p className="text-sm text-muted-foreground">Belum ada data kriteria untuk menilai kesiapan.</p>}
       {criteria.length > 0 && groups.length === 0 && (
@@ -77,63 +77,67 @@ export function StudentSavedOpportunities({ opportunities, now }: { opportunitie
   return (
     <>
       <section aria-labelledby="saved-opportunities-title" className="border-b border-border bg-surface-hero">
-        <Container className="py-6 md:py-8">
-          <h1 ref={heading} id="saved-opportunities-title" tabIndex={-1} className="text-section-mobile font-bold md:text-section">
-            Peluang tersimpan
-          </h1>
-          <p className="mt-2 text-sm text-muted-foreground">Daftar dan kesiapan contoh dari profil demo di perangkat ini.</p>
+        <Container className="py-5 md:py-7">
+          <div className="mx-auto max-w-4xl">
+            <h1 ref={heading} id="saved-opportunities-title" tabIndex={-1} className="text-section-mobile leading-tight font-bold md:text-section">
+              Peluang tersimpan
+            </h1>
+            <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">Daftar dan kesiapan contoh dari profil demo di perangkat ini.</p>
+          </div>
         </Container>
       </section>
-      <Container className="py-6 md:py-8">
-        <p role="status" className="mb-4 text-sm font-semibold text-muted-foreground">{saved.length} peluang tersimpan</p>
-        {saved.length ? (
-          <ul role="list" aria-label="Daftar peluang tersimpan" className="space-y-4">
-            {saved.map(({ opportunity, registration }, index) => (
-              <li key={opportunity.id}>
-                <article aria-labelledby={`saved-${opportunity.id}`}>
-                  <Card className="grid gap-4 p-5 sm:grid-cols-[minmax(0,1fr)_auto] md:p-6">
-                    <div className="min-w-0 space-y-3">
-                      <div className="flex flex-wrap gap-2">
-                        <Badge variant={opportunity.category}>{CATEGORY_LABELS[opportunity.category]}</Badge>
-                        {registration.status === "urgent" && <Badge variant="deadline">{registration.deadlineLabel}</Badge>}
-                        {registration.status === "closed" && <Badge variant="closed">{registration.deadlineLabel}</Badge>}
-                        {registration.status === "upcoming" && <Badge>Belum dibuka</Badge>}
-                        {registration.status === "open" && <Badge>Sisa {registration.daysRemaining} hari</Badge>}
-                      </div>
-                      <div className="space-y-1">
-                        <h2 id={`saved-${opportunity.id}`} className="text-xl font-bold wrap-anywhere">
-                          <Link href={`/opportunities/${encodeURIComponent(opportunity.id)}`} className="text-secondary underline-offset-4 hover:underline focus-visible:underline">
-                            {opportunity.title}
-                          </Link>
-                        </h2>
-                        <OpportunityDeadline deadline={opportunity.registrationDeadline} />
+      <Container className="py-5 md:py-7">
+        <div className="mx-auto max-w-4xl">
+          <p role="status" className="mb-3 text-sm font-semibold text-muted-foreground tabular-nums">{saved.length} peluang tersimpan</p>
+          {saved.length ? (
+            <ul role="list" aria-label="Daftar peluang tersimpan" className="space-y-3">
+              {saved.map(({ opportunity, registration }, index) => (
+                <li key={opportunity.id}>
+                  <article aria-labelledby={`saved-${opportunity.id}`}>
+                    <Card className="grid items-start gap-3 p-4 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto] md:gap-4 md:p-5">
+                      <div className="min-w-0 space-y-2">
+                        <div className="flex flex-wrap gap-2">
+                          <Badge variant={opportunity.category}>{CATEGORY_LABELS[opportunity.category]}</Badge>
+                          {registration.status === "urgent" && <Badge variant="deadline">{registration.deadlineLabel}</Badge>}
+                          {registration.status === "closed" && <Badge variant="closed">{registration.deadlineLabel}</Badge>}
+                          {registration.status === "upcoming" && <Badge>Belum dibuka</Badge>}
+                          {registration.status === "open" && <Badge>Sisa {registration.daysRemaining} hari</Badge>}
+                        </div>
+                        <div className="space-y-1">
+                          <h2 id={`saved-${opportunity.id}`} className="text-xl font-bold wrap-anywhere">
+                            <Link href={`/opportunities/${encodeURIComponent(opportunity.id)}`} className="text-secondary underline-offset-4 hover:underline focus-visible:underline">
+                              {opportunity.title}
+                            </Link>
+                          </h2>
+                          <OpportunityDeadline deadline={opportunity.registrationDeadline} />
+                        </div>
                       </div>
                       {registration.status !== "closed" && <SavedReadiness opportunity={opportunity} profile={profile} />}
-                    </div>
-                    <Button
-                      ref={(element) => {
-                        if (element) removeButtons.current.set(opportunity.id, element);
-                        else removeButtons.current.delete(opportunity.id);
-                      }}
-                      variant="secondary"
-                      aria-label={`Hapus ${opportunity.title} dari daftar tersimpan`}
-                      onClick={() => removeOpportunity(opportunity.id, index)}
-                      className="self-start"
-                    >
-                      Hapus
-                    </Button>
-                  </Card>
-                </article>
-              </li>
-            ))}
-          </ul>
-        ) : (
-          <Card className="space-y-3 py-8 text-center">
-            <h2 className="text-xl font-bold">Belum ada peluang tersimpan</h2>
-            <p className="text-sm text-muted-foreground">Simpan peluang dari Top Picks atau halaman detail.</p>
-            <ButtonLink href="/top-picks">Lihat Top Picks</ButtonLink>
-          </Card>
-        )}
+                      <button
+                        type="button"
+                        ref={(element) => {
+                          if (element) removeButtons.current.set(opportunity.id, element);
+                          else removeButtons.current.delete(opportunity.id);
+                        }}
+                        aria-label={`Hapus ${opportunity.title} dari daftar tersimpan`}
+                        onClick={() => removeOpportunity(opportunity.id, index)}
+                        className="inline-flex min-h-10 items-center justify-self-start rounded-control px-2.5 text-sm font-semibold text-muted-foreground underline-offset-4 motion-safe:transition-colors hover:bg-surface-hero hover:text-secondary hover:underline focus-visible:text-secondary md:col-start-3"
+                      >
+                        Hapus
+                      </button>
+                    </Card>
+                  </article>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <Card className="space-y-3 py-8 text-center">
+              <h2 className="text-xl font-bold">Belum ada peluang tersimpan</h2>
+              <p className="text-sm text-muted-foreground">Simpan peluang dari Top Picks atau halaman detail.</p>
+              <ButtonLink href="/top-picks">Lihat Top Picks</ButtonLink>
+            </Card>
+          )}
+        </div>
       </Container>
     </>
   );

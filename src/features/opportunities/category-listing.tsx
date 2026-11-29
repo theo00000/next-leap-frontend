@@ -88,16 +88,18 @@ export function CategoryListing({ category }: { category: OpportunityCategory })
   });
 
   return (
-    <section aria-labelledby="category-title" className="pb-16">
+    <section aria-labelledby="category-title" className="pb-10 md:pb-14">
       <div className="border-b border-border bg-surface-hero">
-        <Container className="py-6 md:py-8">
-          <h1 id="category-title" className="text-section-mobile leading-tight font-bold tracking-tight md:text-section">
-            {content.title}
-          </h1>
-          <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base">
-            {content.description}
-          </p>
-          <p className="mt-2 text-sm text-muted-foreground">
+        <Container className="flex flex-wrap items-end justify-between gap-x-6 gap-y-2 py-5 md:py-6">
+          <div className="min-w-0">
+            <h1 id="category-title" className="text-section-mobile leading-tight font-bold tracking-tight md:text-section">
+              {content.title}
+            </h1>
+            <p className="mt-1 max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base">
+              {content.description}
+            </p>
+          </div>
+          <p className="text-xs leading-relaxed font-semibold text-muted-foreground sm:text-sm">
             Data demo. Peluang yang ditampilkan bersifat fiktif.
           </p>
         </Container>

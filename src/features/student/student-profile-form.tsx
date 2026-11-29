@@ -153,52 +153,55 @@ export function StudentProfileForm({
       }}
     >
       <div className="border-b border-border bg-surface-hero">
-        <Container className="py-8 md:py-12">
-          <div className="mx-auto max-w-4xl">
-            <div className="flex flex-wrap items-start justify-between gap-4">
-              <div className="max-w-2xl">
-                <p className="text-sm font-semibold text-muted-foreground">Profil mahasiswa demo</p>
-                <h1
-                  ref={heading}
-                  tabIndex={isProfileEdit ? -1 : undefined}
-                  className="mt-2 text-section-mobile leading-tight font-bold md:text-section"
-                >
-                  {isProfileEdit ? "Edit profil demo" : "Selamat Datang di Next Leap"}
-                </h1>
+        <Container className="py-5 md:py-7">
+          <div className="mx-auto grid max-w-4xl gap-3 md:grid-cols-[minmax(0,1fr)_minmax(13rem,18rem)] md:items-start md:gap-6">
+            <div className="min-w-0">
+              <p className="text-sm font-semibold text-muted-foreground">Profil mahasiswa demo</p>
+              <h1
+                ref={heading}
+                tabIndex={isProfileEdit ? -1 : undefined}
+                className="mt-1 text-section-mobile leading-tight font-bold md:text-section"
+              >
+                {isProfileEdit ? "Edit profil demo" : "Selamat Datang di Next Leap"}
+              </h1>
+              <p className="mt-2 max-w-xl text-sm leading-relaxed text-muted-foreground md:text-base">
+                Isi data akademik dan minat untuk melihat rekomendasi Top Picks. Gunakan data fiktif untuk profil demo ini.
+              </p>
+            </div>
+
+            <div className="min-w-0">
+              <div className="rounded-control border border-border bg-surface px-3 py-2.5 sm:px-4">
+                <div className="mb-2 flex flex-wrap items-center justify-between gap-x-4 text-sm font-semibold">
+                  <span>Progres profil</span>
+                  <span className="tabular-nums">{progress.percent}%</span>
+                </div>
+                <progress
+                  aria-label="Progres profil"
+                  aria-valuetext={`${progress.completed} dari ${progress.total} bagian terisi`}
+                  className="block h-2 w-full appearance-none overflow-hidden rounded-full bg-input-border [&::-moz-progress-bar]:bg-primary [&::-webkit-progress-bar]:bg-input-border [&::-webkit-progress-value]:bg-primary"
+                  value={progress.completed}
+                  max={progress.total}
+                />
               </div>
               {!isProfileEdit && (
-                <Button variant="secondary" onClick={() => save("later")}>Simpan &amp; Lanjut Nanti</Button>
+                <button type="button" onClick={() => save("later")} className="inline-flex min-h-10 items-center rounded-control text-start text-sm font-semibold text-secondary underline-offset-4 hover:underline focus-visible:underline">
+                  Simpan &amp; Lanjut Nanti
+                </button>
               )}
             </div>
-            <p className="mt-4 max-w-2xl text-muted-foreground">
-              Isi data akademik dan minat untuk melihat rekomendasi Top Picks. Gunakan data fiktif untuk profil demo ini.
-            </p>
-            <Card className="mt-6">
-              <div className="mb-2 flex flex-wrap items-center justify-between gap-x-4 text-sm font-semibold">
-                <span>Progres profil</span>
-                <span>{progress.percent}%</span>
-              </div>
-              <progress
-                aria-label="Progres profil"
-                aria-valuetext={`${progress.completed} dari ${progress.total} bagian terisi`}
-                className="block h-2 w-full overflow-hidden rounded-full bg-border [&::-moz-progress-bar]:bg-primary [&::-webkit-progress-bar]:bg-border [&::-webkit-progress-value]:bg-primary"
-                value={progress.completed}
-                max={progress.total}
-              />
-            </Card>
           </div>
         </Container>
       </div>
 
-      <Container className="py-8 md:py-10">
-        <div className="mx-auto max-w-4xl space-y-5">
-          <Card className="p-5 sm:p-6">
+      <Container className="py-5 md:py-7">
+        <div className="mx-auto max-w-4xl space-y-4">
+          <Card className="p-4 sm:p-5">
             <fieldset className="min-w-0">
               <legend className="font-heading text-xl font-bold md:text-card-title">Informasi akademik</legend>
-              <p className="mt-2 text-sm text-muted-foreground">
+              <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
                 Jenjang, jurusan, dan semester wajib untuk mempersonalisasi rekomendasi awal.
               </p>
-              <div className="mt-5 grid gap-5 sm:grid-cols-2">
+              <div className="mt-4 grid items-start gap-4 sm:grid-cols-2">
                 <div className="min-w-0 sm:col-span-2">
                   <Input
                     label="Asal perguruan tinggi (opsional)"
@@ -263,11 +266,11 @@ export function StudentProfileForm({
             </fieldset>
           </Card>
 
-          <Card className="space-y-6 p-5 sm:p-6">
+          <Card className="space-y-4 p-4 sm:p-5">
             <fieldset className="min-w-0">
               <legend className="font-heading text-xl font-bold md:text-card-title">Fokus minat</legend>
-              <p className="mt-2 text-sm text-muted-foreground">Pilih topik yang ingin kamu jelajahi.</p>
-              <div className="mt-4 flex flex-wrap gap-2">
+              <p className="mt-1 text-sm leading-relaxed text-muted-foreground">Pilih topik yang ingin kamu jelajahi.</p>
+              <div className="mt-3 flex flex-wrap gap-2">
                 {visibleInterests.map((interest) => {
                   const selected = draft.interests.includes(interest);
                   return (
@@ -285,7 +288,7 @@ export function StudentProfileForm({
                   );
                 })}
               </div>
-              <div className="mt-5 flex flex-wrap items-end gap-3">
+              <div className="mt-4 flex flex-wrap items-end gap-3">
                 <div className="min-w-0 flex-[1_1_12rem]">
                   <Input
                     label="Minat tambahan (opsional)"
@@ -306,52 +309,56 @@ export function StudentProfileForm({
               </div>
             </fieldset>
 
-            <fieldset className="min-w-0 border-t border-border">
-              <legend className="pt-4 font-heading text-lg font-bold">Jenis peluang</legend>
-              <div className="mt-3 grid min-w-0 gap-2 sm:grid-cols-3">
-                {categoryOptions.map(({ value, label }) => (
-                  <div key={value} className="min-w-0 rounded-control border border-input-border px-3">
-                    <Checkbox
-                      label={label}
-                      name="preferredCategories"
-                      value={value}
-                      checked={draft.preferredCategories.includes(value)}
-                      onChange={(event) => updateDraft(
-                        "preferredCategories",
-                        event.currentTarget.checked
-                          ? [...draft.preferredCategories, value]
-                          : draft.preferredCategories.filter((category) => category !== value),
-                      )}
-                    />
-                  </div>
-                ))}
-              </div>
-            </fieldset>
+            <div className="border-t border-border pt-4">
+              <fieldset className="min-w-0">
+                <legend className="font-heading text-lg font-bold">Jenis peluang</legend>
+                <div className="mt-2 grid min-w-0 gap-2 sm:grid-cols-3">
+                  {categoryOptions.map(({ value, label }) => (
+                    <div key={value} className="min-w-0 rounded-control border border-input-border px-3 has-checked:border-secondary has-checked:bg-surface-hero">
+                      <Checkbox
+                        label={label}
+                        name="preferredCategories"
+                        value={value}
+                        checked={draft.preferredCategories.includes(value)}
+                        onChange={(event) => updateDraft(
+                          "preferredCategories",
+                          event.currentTarget.checked
+                            ? [...draft.preferredCategories, value]
+                            : draft.preferredCategories.filter((category) => category !== value),
+                        )}
+                      />
+                    </div>
+                  ))}
+                </div>
+              </fieldset>
+            </div>
           </Card>
 
-          {Object.values(errors).some(Boolean) && (
-            <p role="alert" className="text-sm font-semibold">Periksa isian yang ditandai sebelum menyimpan.</p>
-          )}
-          {isProfileEdit ? (
-            <div className="flex flex-wrap gap-3">
-              <Button type="submit">Simpan perubahan</Button>
-              {onCancel && <Button variant="secondary" onClick={onCancel}>Batal</Button>}
-            </div>
-          ) : (
-            <div className="flex flex-col gap-2 sm:items-start">
-              <Button type="submit">Simpan &amp; Lihat Rekomendasi Top Picks</Button>
-              <button
-                type="button"
-                onClick={() => save("skip")}
-                className="min-h-12 text-sm font-semibold text-secondary underline underline-offset-4"
-              >
-                Lewati dulu, atur nanti di profil
-              </button>
-            </div>
-          )}
-          <Link href="/login#informasi-legal" className="inline-flex min-h-10 items-center text-sm text-secondary underline">
-            Syarat &amp; Ketentuan dan Kebijakan Privasi
-          </Link>
+          <div className="space-y-2 border-t border-border pt-4">
+            {Object.values(errors).some(Boolean) && (
+              <p role="alert" className="mb-3 rounded-control border border-danger/40 bg-match-surface px-3 py-2 text-sm font-semibold">Periksa isian yang ditandai sebelum menyimpan.</p>
+            )}
+            {isProfileEdit ? (
+              <div className="flex flex-wrap gap-3">
+                <Button type="submit">Simpan perubahan</Button>
+                {onCancel && <Button variant="secondary" onClick={onCancel}>Batal</Button>}
+              </div>
+            ) : (
+              <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+                <Button type="submit" className="w-full px-4! text-sm! sm:w-auto sm:text-base!">Simpan &amp; Lihat Rekomendasi Top Picks</Button>
+                <button
+                  type="button"
+                  onClick={() => save("skip")}
+                  className="min-h-10 rounded-control text-start text-sm font-semibold text-secondary underline-offset-4 hover:underline focus-visible:underline"
+                >
+                  Lewati dulu, atur nanti di profil
+                </button>
+              </div>
+            )}
+            <Link href="/login#informasi-legal" className="inline-flex min-h-10 items-center rounded-control text-sm text-secondary underline underline-offset-4">
+              Syarat &amp; Ketentuan dan Kebijakan Privasi
+            </Link>
+          </div>
         </div>
       </Container>
     </form>

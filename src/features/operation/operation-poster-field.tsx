@@ -124,6 +124,7 @@ export function OperationPosterField({
         name="poster"
         type="file"
         accept="image/jpeg,image/png"
+        aria-required="true"
         hint="JPG atau PNG, rasio 4:5, maksimal 5 MB. Poster diproses di peramban ini."
         error={fileError ?? error ?? ratioWarning}
         disabled={pending}

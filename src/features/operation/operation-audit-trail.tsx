@@ -36,13 +36,9 @@ function AuditEntry({ entry }: { entry: OperationDemoAuditEvent }) {
   const remaining = changed.length - 3;
 
   return (
-    <Card className="grid min-w-0 items-start gap-3 p-4 sm:grid-cols-[minmax(0,1fr)_auto]">
-      <div className="min-w-0 space-y-2">
-        <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-          <Badge variant={entry.category}>{CATEGORY_LABELS[entry.category]}</Badge>
-          <AuditTime value={entry.at} />
-        </div>
-        <h2 className="text-lg font-bold wrap-anywhere">{entry.title.trim() || "Peluang tanpa judul"}</h2>
+    <div className="grid min-w-0 items-start gap-x-4 gap-y-2 px-4 py-3 sm:grid-cols-[minmax(0,1fr)_auto] xl:grid-cols-[minmax(0,1fr)_minmax(10rem,auto)_auto]">
+      <div className="min-w-0 space-y-1.5">
+        <h2 className="text-lg leading-tight font-bold wrap-anywhere">{entry.title.trim() || "Peluang tanpa judul"}</h2>
         <p className="text-sm font-semibold wrap-anywhere">{action} · #{entry.opportunityId}</p>
         <p className="text-sm leading-relaxed text-muted-foreground wrap-anywhere">
           {changed.length
@@ -50,14 +46,18 @@ function AuditEntry({ entry }: { entry: OperationDemoAuditEvent }) {
             : "Belum ada perbedaan nilai yang tercatat."}
         </p>
       </div>
+      <div className="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1.5 sm:col-start-1 xl:col-start-2 xl:row-start-1 xl:flex-col xl:items-start">
+        <Badge variant={entry.category}>{CATEGORY_LABELS[entry.category]}</Badge>
+        <AuditTime value={entry.at} />
+      </div>
       <Link
         href={`${auditHref}/${encodeURIComponent(entry.id)}`}
         aria-label={`Lihat detail ${action} #${entry.opportunityId}`}
-        className="inline-flex min-h-11 w-fit items-center rounded-control font-semibold text-secondary underline underline-offset-4"
+        className="inline-flex min-h-11 w-fit items-center rounded-control px-2.5 text-sm font-semibold text-secondary underline-offset-4 hover:bg-surface-hero hover:underline focus-visible:underline max-sm:-ms-2.5 sm:col-start-2 sm:row-start-1 xl:col-start-3"
       >
         Lihat detail
       </Link>
-    </Card>
+    </div>
   );
 }
 
@@ -78,15 +78,15 @@ export function OperationAuditTrail() {
 
   return (
     <div className="space-y-4">
-      <Card className="space-y-2 p-4 sm:p-5">
-        <h1 className="text-section-mobile leading-tight font-bold md:text-section">Audit Trail Demo</h1>
-        <p className="text-sm leading-relaxed text-muted-foreground">Riwayat mencatat tindakan demo di peramban ini. Perubahan pada penyimpanan peramban dapat mengubah atau menghapus riwayat.</p>
-      </Card>
+      <header className="space-y-1.5 border-b border-border pb-4">
+        <h1 className="text-section-mobile leading-tight font-bold md:text-[2rem]">Audit Trail Demo</h1>
+        <p className="max-w-2xl text-sm leading-relaxed text-muted-foreground">Riwayat mencatat tindakan demo di peramban ini. Perubahan pada penyimpanan peramban dapat mengubah atau menghapus riwayat.</p>
+      </header>
       {state === "loading" ? <p role="status">Memuat riwayat demo…</p> : null}
       {state === "unavailable" ? <p role="alert">Riwayat demo tidak dapat diakses di peramban ini.</p> : null}
       {state === "ready" && (audit.length ? (
         <>
-          <Card role="search" aria-label="Filter riwayat demo" className="grid min-w-0 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+          <Card role="search" aria-label="Filter riwayat demo" className="grid min-w-0 grid-cols-2 items-start gap-3 xl:grid-cols-[minmax(0,1.5fr)_repeat(3,minmax(0,1fr))]">
             <Input label="Cari judul atau ID" type="search" value={query} onChange={(event) => setQuery(event.currentTarget.value)} />
             <Select label="Kategori" value={category} onChange={(event) => setCategory(event.currentTarget.value)}>
               <option value="">Semua kategori</option>
@@ -100,12 +100,12 @@ export function OperationAuditTrail() {
           </Card>
           <p className="text-sm font-semibold text-muted-foreground" role="status">{matches.length} tindakan demo</p>
           {matches.length ? (
-            <ul role="list" aria-label="Riwayat tindakan demo" className="space-y-3">
+            <ul role="list" aria-label="Riwayat tindakan demo" className="divide-y divide-border rounded-card border border-border bg-surface">
               {matches.map((entry) => <li key={entry.id}><AuditEntry entry={entry} /></li>)}
             </ul>
-          ) : <Card><p>Tidak ada tindakan demo yang cocok dengan filter.</p></Card>}
+          ) : <Card><p className="text-sm text-muted-foreground">Tidak ada tindakan demo yang cocok dengan filter.</p></Card>}
         </>
-      ) : <Card><p>Belum ada tindakan yang tercatat. Riwayat akan muncul setelah peluang demo disimpan atau dikelola.</p></Card>)}
+      ) : <Card><p className="text-sm text-muted-foreground">Belum ada tindakan yang tercatat. Riwayat akan muncul setelah peluang demo disimpan atau dikelola.</p></Card>)}
     </div>
   );
 }
@@ -116,9 +116,13 @@ export function OperationAuditDetail({ id }: { id: string }) {
 
   return (
     <div className="space-y-4">
-      <Link href={auditHref} className="inline-flex min-h-11 items-center rounded-control text-sm font-semibold text-secondary underline">Kembali ke Audit Trail</Link>
-      <Card className="space-y-3 p-4 sm:p-5">
-        <h1 className="text-section-mobile leading-tight font-bold md:text-section">Detail Perubahan Demo</h1>
+      <nav aria-label="Jejak navigasi Operation" className="flex flex-wrap items-center gap-x-2 text-sm">
+        <Link href={auditHref} className="inline-flex min-h-10 items-center rounded-control font-semibold text-secondary underline underline-offset-4">Kembali ke Audit Trail</Link>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page" className="text-muted-foreground">Detail perubahan</span>
+      </nav>
+      <div className="space-y-3 border-b border-border pb-4">
+        <h1 className="text-section-mobile leading-tight font-bold md:text-[2rem]">Detail Perubahan Demo</h1>
         {state === "loading" ? <p role="status">Memuat detail demo…</p> : null}
         {state === "unavailable" ? <p role="alert">Riwayat demo tidak dapat diakses di peramban ini.</p> : null}
         {state === "ready" && !entry ? <p>Entri riwayat tidak ditemukan di peramban ini.</p> : null}
@@ -133,7 +137,7 @@ export function OperationAuditDetail({ id }: { id: string }) {
             <p className="text-sm text-muted-foreground">Catatan ini tersimpan di peramban.</p>
           </>
         )}
-      </Card>
+      </div>
       {entry && (
         <section aria-labelledby="audit-values" className="space-y-3">
           <h2 id="audit-values" className="text-xl font-bold">Nilai sebelum dan sesudah</h2>

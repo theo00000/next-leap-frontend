@@ -21,7 +21,7 @@
   --radius-card: 1rem;
   --container-content: 80rem;
 
-  --text-hero: 4rem;
+  --text-hero: 3.25rem;
   --text-hero-mobile: 2.25rem;
   --text-section: 2.25rem;
   --text-section-mobile: 1.75rem;
@@ -42,8 +42,8 @@
   --color-on-danger: var(--color-foreground);
   --color-focus-ring: var(--color-secondary);
 
-  --shadow-tactile: 0 4px 0 0 var(--color-primary-shadow);
-  --shadow-tactile-secondary: 0 4px 0 0 var(--color-secondary);
+  --shadow-tactile: 0 2px 0 0 var(--color-primary-shadow);
+  --shadow-tactile-secondary: 0 2px 0 0 var(--color-secondary);
   --shadow-floating: 0 8px 24px -4px color-mix(in srgb, var(--color-foreground) 8%, transparent);
 
   --font-heading: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;

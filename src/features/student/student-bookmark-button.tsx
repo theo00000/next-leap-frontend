@@ -16,7 +16,7 @@ export function StudentBookmarkButton({ id, title }: { id: string; title: string
       aria-pressed={saved}
       title={saved ? "Hapus dari peluang tersimpan" : "Simpan peluang"}
       onClick={() => toggleSaved(id)}
-      className="inline-flex size-12 shrink-0 items-center justify-center rounded-control border border-control-border bg-surface text-foreground hover:bg-surface-hero aria-pressed:border-foreground aria-pressed:bg-match-surface"
+      className="inline-flex size-12 shrink-0 items-center justify-center rounded-control border border-control-border bg-surface text-foreground hover:border-secondary hover:bg-surface-hero focus-visible:border-focus-ring motion-safe:transition-colors aria-pressed:border-primary-shadow aria-pressed:bg-match-surface"
     >
       <svg aria-hidden="true" className="size-5" viewBox="0 0 24 24" fill={saved ? "currentColor" : "none"} stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round">
         <path d="M6 4h12v16l-6-4-6 4z" />

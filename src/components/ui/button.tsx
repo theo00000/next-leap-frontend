@@ -26,7 +26,7 @@ export function buttonClassName(
 ) {
   return [
     "relative inline-flex min-h-12 items-center justify-center gap-2 border-2 px-6 py-2 text-center font-sans text-base font-bold",
-    "motion-safe:transition-[background-color,box-shadow,translate] not-disabled:active:shadow-none motion-safe:not-disabled:active:translate-y-1",
+    "motion-safe:transition-[background-color,box-shadow,translate] motion-safe:duration-150 not-disabled:active:shadow-none motion-safe:not-disabled:active:translate-y-0.5",
     "disabled:cursor-not-allowed disabled:border-control-border disabled:bg-surface-hero disabled:text-muted-foreground disabled:shadow-none",
     buttonVariants[variant],
     className,

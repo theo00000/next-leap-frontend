@@ -26,7 +26,7 @@ export function StudentNavigation() {
             key={href}
             href={href}
             aria-current={active ? "page" : undefined}
-            className={`inline-flex min-h-10 items-center rounded-control px-2 text-xs font-semibold underline-offset-4 hover:underline focus-visible:underline sm:px-3 sm:text-sm ${
+            className={`inline-flex min-h-10 items-center rounded-control px-2 text-xs font-semibold underline-offset-4 motion-safe:transition-colors hover:underline focus-visible:underline sm:px-3 sm:text-sm ${
               active
                 ? "bg-match-surface text-foreground"
                 : "text-muted-foreground hover:bg-match-surface/65 hover:text-foreground focus-visible:bg-match-surface/65 focus-visible:text-foreground"

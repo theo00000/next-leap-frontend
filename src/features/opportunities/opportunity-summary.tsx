@@ -17,7 +17,7 @@ export function OpportunityPoster({
   const { category, poster } = opportunity;
 
   return (
-    <div className="relative flex aspect-[4/5] w-full items-center justify-center overflow-hidden rounded-primary bg-surface-hero">
+    <div className={`relative flex aspect-[4/5] w-full items-center justify-center overflow-hidden rounded-primary bg-surface-hero${poster ? "" : " border border-dashed border-input-border"}`}>
       {poster ? (
         <Image src={poster.src} alt={poster.alt} fill sizes={sizes} className="object-cover" />
       ) : (

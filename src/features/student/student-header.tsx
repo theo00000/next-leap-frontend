@@ -13,7 +13,7 @@ export function StudentHeader() {
       >
         Lewati ke konten utama
       </a>
-      <Container className="grid grid-cols-[1fr_auto] items-center gap-x-2 gap-y-2 py-3 lg:grid-cols-[auto_1fr_auto] lg:gap-x-6">
+      <Container className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-2 gap-y-1 py-2 lg:grid-cols-[auto_minmax(0,1fr)_auto] lg:gap-x-6">
         <Link href="/" className="inline-flex min-h-12 w-fit items-center rounded-control">
           <StudentWordmark />
         </Link>

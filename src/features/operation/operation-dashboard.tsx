@@ -64,15 +64,15 @@ export function OperationDashboard() {
   const summary = summarizeDashboard(records, now);
 
   return (
-    <div className="space-y-6">
-      <div className="flex flex-wrap items-start justify-between gap-4">
+    <div className="space-y-5">
+      <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-3 border-b border-border pb-4">
         <div className="min-w-0">
-          <h1 className="text-section-mobile leading-tight font-bold md:text-section">Dashboard Operation</h1>
-          <p className="mt-2 text-sm leading-relaxed text-muted-foreground">Ringkasan peluang fiktif dari data yang tersimpan di peramban ini.</p>
+          <h1 className="text-section-mobile leading-tight font-bold md:text-[2rem]">Dashboard Operation</h1>
+          <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">Ringkasan peluang fiktif dari data yang tersimpan di peramban ini.</p>
         </div>
-        <div className="flex flex-wrap gap-3">
-          <ButtonLink href="/operation/demo/input">Input peluang</ButtonLink>
-          <ButtonLink href="/demo-catalog" variant="secondary">Katalog demo mahasiswa</ButtonLink>
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+          <ButtonLink href="/operation/demo/input" className="max-sm:px-3 max-sm:text-sm">Input peluang</ButtonLink>
+          <Link href="/demo-catalog" className="inline-flex min-h-11 items-center rounded-control text-sm font-semibold text-secondary underline underline-offset-4">Katalog demo mahasiswa</Link>
         </div>
       </div>
 
@@ -80,50 +80,50 @@ export function OperationDashboard() {
       {state === "unavailable" && <p role="alert">Data demo tidak dapat diakses di peramban ini.</p>}
       {state === "ready" && (
         <>
-          <section aria-labelledby="operation-dashboard-summary" className="space-y-3">
-            <h2 id="operation-dashboard-summary" className="text-card-title font-bold">Ringkasan demo</h2>
+          <section aria-labelledby="operation-dashboard-summary" className="space-y-2">
+            <h2 id="operation-dashboard-summary" className="text-xl font-bold">Ringkasan demo</h2>
             <p className="text-sm leading-relaxed text-muted-foreground">
               Peluang terbit dan draf diperbarui dihitung untuk 30 hari terakhir. Tenggat, early bird, dan peluang yang perlu perhatian mengikuti kondisi saat ini.
             </p>
-            <dl className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
-              <Card>
-                <dt className="text-sm font-semibold">Peluang terbit</dt>
-                <dd className="mt-1 text-card-title font-bold">{summary.published.length}</dd>
-                <dd className="mt-2">
-                  <ul role="list" className="flex flex-wrap gap-x-3 gap-y-1 text-sm text-muted-foreground">
+            <dl className="grid min-w-0 grid-cols-2 gap-2.5 pt-1 sm:grid-cols-6 xl:grid-cols-5">
+              <Card className="col-span-2 min-w-0 sm:col-span-3 xl:col-span-1">
+                <dt className="min-h-9 text-sm leading-tight font-semibold text-muted-foreground">Peluang terbit</dt>
+                <dd className="mt-1 font-heading text-[1.75rem] leading-none font-bold tabular-nums">{summary.published.length}</dd>
+                <dd className="mt-2.5">
+                  <ul role="list" className="flex flex-wrap gap-x-2.5 gap-y-1 text-xs text-muted-foreground">
                     {OPPORTUNITY_CATEGORIES.map((category) => (
                       <li key={category}>{CATEGORY_LABELS[category]} {summary.published.filter(({ record }) => record.draft.category === category).length}</li>
                     ))}
                   </ul>
                 </dd>
               </Card>
-              <Card>
-                <dt className="text-sm font-semibold">Draf diperbarui</dt>
-                <dd className="mt-1 text-card-title font-bold">{summary.drafts}</dd>
-                <dd className="mt-2 text-sm text-muted-foreground">{summary.completeDrafts} lengkap untuk terbit demo</dd>
+              <Card className="min-w-0 sm:col-span-3 xl:col-span-1">
+                <dt className="min-h-9 text-sm leading-tight font-semibold text-muted-foreground">Draf diperbarui</dt>
+                <dd className="mt-1 font-heading text-[1.75rem] leading-none font-bold tabular-nums">{summary.drafts}</dd>
+                <dd className="mt-2.5 text-xs text-muted-foreground">{summary.completeDrafts} lengkap untuk terbit demo</dd>
               </Card>
               {([
                 ["Tenggat kurang dari 7 hari", summary.nearDeadline],
                 ["Early bird aktif", summary.activeEarlyBird],
                 ["Peluang perlu perhatian", summary.attention],
               ] as const).map(([label, total]) => (
-                <Card key={label}>
-                  <dt className="text-sm font-semibold">{label}</dt>
-                  <dd className="mt-1 text-card-title font-bold">{total}</dd>
+                <Card key={label} className="min-w-0 sm:col-span-2 xl:col-span-1">
+                  <dt className="min-h-9 text-sm leading-tight font-semibold text-muted-foreground">{label}</dt>
+                  <dd className="mt-1 font-heading text-[1.75rem] leading-none font-bold tabular-nums">{total}</dd>
                 </Card>
               ))}
             </dl>
           </section>
 
-          <section aria-labelledby="operation-dashboard-priority" className="space-y-3">
+          <section aria-labelledby="operation-dashboard-priority" className="space-y-2">
             <div className="flex flex-wrap items-center justify-between gap-x-4">
-              <h2 id="operation-dashboard-priority" className="text-card-title font-bold">Daftar prioritas</h2>
+              <h2 id="operation-dashboard-priority" className="text-xl font-bold">Daftar prioritas</h2>
               <Link href="/operation/demo/opportunities" className="inline-flex min-h-11 items-center text-sm font-semibold text-secondary underline">
                 Kelola semua peluang
               </Link>
             </div>
             {summary.priority.length ? (
-              <ul role="list" className="space-y-2">
+              <ul role="list" className="divide-y divide-border rounded-card border border-border bg-surface">
                 {summary.priority.map(({ record, nearDeadline, incomplete, opportunity }) => {
                   const id = encodeURIComponent(record.id);
                   const title = record.draft.title.trim() || "Peluang tanpa judul";
@@ -131,7 +131,7 @@ export function OperationDashboard() {
 
                   return (
                     <li key={record.id}>
-                      <Card className="flex flex-wrap justify-between gap-x-4 gap-y-1">
+                      <div className="flex flex-wrap justify-between gap-x-4 gap-y-1 px-4 py-3">
                         <div className="min-w-0 space-y-1">
                           <h3 className="font-bold wrap-anywhere">{title}</h3>
                           <p className="text-sm text-muted-foreground wrap-anywhere">{record.id} · {CATEGORY_LABELS[record.draft.category]}</p>
@@ -156,7 +156,7 @@ export function OperationDashboard() {
                             </Link>
                           )}
                         </div>
-                      </Card>
+                      </div>
                     </li>
                   );
                 })}

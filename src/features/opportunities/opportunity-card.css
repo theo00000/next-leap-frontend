@@ -1,3 +1,13 @@
+.opportunity-card-action {
+  border-width: 1px;
+  border-color: var(--color-control-border);
+  box-shadow: none;
+}
+
+.opportunity-card-action:hover {
+  border-color: var(--color-secondary);
+}
+
 @media (width >= 48rem) {
   @supports (grid-template-rows: subgrid) {
     .opportunity-card-grid {
