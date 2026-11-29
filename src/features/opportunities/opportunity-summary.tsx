@@ -11,7 +11,7 @@ export function OpportunityPoster({
   sizes,
 }: {
   opportunity: Opportunity;
-  registration: RegistrationState;
+  registration: RegistrationState | undefined;
   sizes: string;
 }) {
   const { category, poster } = opportunity;
@@ -25,10 +25,10 @@ export function OpportunityPoster({
       )}
       <div className="absolute inset-x-3 top-3 flex flex-wrap items-start justify-between gap-2">
         <Badge variant={category}>{CATEGORY_LABELS[category]}</Badge>
-        {registration.status === "urgent" && (
+        {registration?.status === "urgent" && (
           <Badge variant="deadline">{registration.deadlineLabel}</Badge>
         )}
-        {registration.status === "closed" && (
+        {registration?.status === "closed" && (
           <Badge variant="closed">{registration.deadlineLabel}</Badge>
         )}
       </div>

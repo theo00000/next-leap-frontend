@@ -70,10 +70,10 @@ export function getDisplayPrice(opportunity: Opportunity, now: number): DisplayP
   if (opportunity.category === "scholarship") return;
 
   const { regular, earlyBird } = opportunity.price;
+  if (!Number.isFinite(regular) || regular < 0) return;
   if (regular === 0) return { kind: "free", label: "Gratis" };
 
   const regularLabel = formatRupiah(regular);
-  const registration = getRegistrationState(opportunity, now);
 
   if (
     earlyBird &&
@@ -81,15 +81,18 @@ export function getDisplayPrice(opportunity: Opportunity, now: number): DisplayP
     earlyBird.amount >= 0 &&
     earlyBird.amount < regular &&
     Date.parse(earlyBird.endsAt) > now &&
-    (registration.status === "open" || registration.status === "urgent")
+    Number.isFinite(Date.parse(opportunity.registrationDeadline))
   ) {
-    return {
-      kind: "early-bird",
-      label: earlyBird.amount === 0 ? "Gratis" : formatRupiah(earlyBird.amount),
-      regularLabel,
-      discountPercent: Math.round(((regular - earlyBird.amount) / regular) * 100),
-      endsAt: earlyBird.endsAt,
-    };
+    const registration = getRegistrationState(opportunity, now);
+    if (registration.status === "open" || registration.status === "urgent") {
+      return {
+        kind: "early-bird",
+        label: earlyBird.amount === 0 ? "Gratis" : formatRupiah(earlyBird.amount),
+        regularLabel,
+        discountPercent: Math.round(((regular - earlyBird.amount) / regular) * 100),
+        endsAt: earlyBird.endsAt,
+      };
+    }
   }
 
   return { kind: "regular", label: regularLabel };

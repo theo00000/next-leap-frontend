@@ -15,6 +15,7 @@ type OpportunityCardProps = {
   opportunity: Opportunity;
   now: number;
   mode?: "public" | "preview";
+  previewMetadata?: string;
   recommendation?: string;
   bookmark?: ReactNode;
 };
@@ -26,12 +27,15 @@ export function OpportunityCard({
   opportunity,
   now,
   mode = "public",
+  previewMetadata,
   recommendation,
   bookmark,
 }: OpportunityCardProps) {
   if (mode === "public" && !isPublicOpportunity(opportunity, now)) return null;
 
-  const registration = getRegistrationState(opportunity, now);
+  const registration = mode === "preview" && !Number.isFinite(Date.parse(opportunity.registrationDeadline))
+    ? undefined
+    : getRegistrationState(opportunity, now);
   const price = getDisplayPrice(opportunity, now);
 
   return (
@@ -40,17 +44,24 @@ export function OpportunityCard({
         <div className="mb-4">
           <OpportunityPoster opportunity={opportunity} registration={registration} sizes={cardPosterSizes} />
         </div>
-        <p className="mb-1 text-sm font-semibold text-muted-foreground wrap-anywhere">{opportunityMetadata(opportunity)}</p>
+        <p className="mb-1 text-sm font-semibold text-muted-foreground wrap-anywhere">
+          {mode === "preview" && previewMetadata ? previewMetadata : opportunityMetadata(opportunity)}
+        </p>
         <h3 className="mb-1 line-clamp-2 text-xl leading-tight font-bold wrap-anywhere">{opportunity.title}</h3>
         <p className="mb-4 text-sm text-muted-foreground wrap-anywhere">{opportunity.organizer}</p>
         <div className="opportunity-card-deadline mt-auto mb-2 [&_time]:block">
-          <OpportunityDeadline deadline={opportunity.registrationDeadline} />
+          {registration
+            ? <OpportunityDeadline deadline={opportunity.registrationDeadline} />
+            : <p className="text-sm text-muted-foreground">Tenggat belum diisi</p>}
         </div>
         <div className="min-w-0 wrap-anywhere">
           <OpportunityPricing
             price={price}
             funding={opportunity.category === "scholarship" ? opportunity.funding : undefined}
           />
+          {mode === "preview" && opportunity.category !== "scholarship" && !price && (
+            <p className="text-sm text-muted-foreground">Biaya belum diisi atau belum valid</p>
+          )}
         </div>
         <div className="min-w-0 wrap-anywhere">
           {opportunity.isDemo && <p className="mt-2 text-xs font-semibold text-muted-foreground">Peluang contoh</p>}

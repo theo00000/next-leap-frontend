@@ -34,6 +34,9 @@ export function StudentAccountActions() {
         <Link href="/saved" className="flex min-h-10 items-center rounded-control px-3 text-sm font-semibold hover:bg-surface-hero focus-visible:bg-surface-hero">
           Peluang tersimpan
         </Link>
+        <Link href="/demo-catalog" className="flex min-h-10 items-center rounded-control px-3 text-sm font-semibold hover:bg-surface-hero focus-visible:bg-surface-hero">
+          Katalog demo mahasiswa
+        </Link>
         <Link href="/profile" className="flex min-h-10 items-center rounded-control px-3 text-sm font-semibold hover:bg-surface-hero focus-visible:bg-surface-hero">
           Profil demo
         </Link>
