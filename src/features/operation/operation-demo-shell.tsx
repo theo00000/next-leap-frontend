@@ -20,16 +20,16 @@ const menu = [
 function OperationNavigation({ pathname }: { pathname: string }) {
   return (
     <nav aria-label="Navigasi demo Operation" className="min-w-0 border-b border-border pb-2 lg:sticky lg:top-5 lg:rounded-card lg:border lg:bg-surface lg:p-2">
-      <ul role="list" className="grid grid-cols-2 gap-1 sm:flex sm:flex-wrap lg:flex-col">
+      <ul role="list" className="grid grid-cols-2 gap-1.5 sm:grid-cols-4 lg:grid-cols-1">
         {menu.map(({ href, label }) => {
           const current = pathname === href ? "page" : href !== dashboard && pathname.startsWith(`${href}/`) ? "location" : undefined;
 
           return (
-            <li key={href}>
+            <li key={href} className="min-w-0">
               <Link
                 href={href}
                 aria-current={current}
-                className={`flex min-h-11 items-center rounded-control border-s-2 px-2.5 py-1 text-sm font-semibold underline-offset-4 hover:underline focus-visible:underline ${current ? "border-primary bg-match-surface text-foreground" : "border-transparent text-muted-foreground hover:bg-surface focus-visible:bg-surface lg:hover:bg-surface-hero"}`}
+                className={`flex h-full min-h-11 items-center rounded-control border-s-2 px-3 py-2 text-sm leading-snug font-semibold underline-offset-4 ${current ? "border-primary bg-match-surface text-foreground underline decoration-2" : "border-transparent text-muted-foreground hover:bg-surface hover:underline focus-visible:bg-surface focus-visible:underline lg:hover:bg-surface-hero"}`}
               >
                 {label}
               </Link>

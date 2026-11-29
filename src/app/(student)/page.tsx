@@ -17,7 +17,7 @@ export default function StudentHomePage() {
   return (
     <>
       <section aria-labelledby="jelajahi-heading" className="border-b border-border bg-surface-hero">
-        <Container className="grid gap-5 py-7 md:gap-6 md:py-9 lg:grid-cols-[minmax(0,1fr)_18rem] lg:items-end lg:gap-10 xl:grid-cols-[minmax(0,1fr)_20rem]">
+        <Container className="grid gap-4 py-7 md:gap-6 md:py-9 lg:grid-cols-[minmax(0,1fr)_18rem] lg:items-center lg:gap-10 xl:grid-cols-[minmax(0,1fr)_20rem]">
           <div className="min-w-0">
             <p className="text-sm font-semibold text-muted-foreground">Katalog demo mahasiswa</p>
             <h1 id="jelajahi-heading" className="mt-2 max-w-[42rem] text-hero-mobile leading-[1.1] font-bold tracking-tight text-pretty lg:text-hero">
@@ -29,10 +29,13 @@ export default function StudentHomePage() {
             <a href="#peluang-terbaru" className={buttonClassName("primary", "mt-4")}>Jelajahi peluang <span aria-hidden="true">↓</span></a>
           </div>
 
-          <aside aria-label="Rekomendasi mahasiswa" className="flex items-center justify-between gap-x-5 gap-y-1 rounded-card border border-border bg-match-surface px-4 py-2 max-sm:flex-wrap sm:px-5 lg:flex-col lg:items-start lg:px-5 lg:pt-4 lg:pb-2">
-            <p className="text-sm leading-relaxed font-semibold">Coba rekomendasi Top Picks dengan profil demo.</p>
-            <Link href={studentAccessHref} className="inline-flex min-h-10 shrink-0 items-center rounded-control text-sm font-bold text-foreground underline decoration-primary decoration-2 underline-offset-4 hover:text-secondary focus-visible:text-secondary">
-              Masuk atau coba demo <span aria-hidden="true" className="ml-1">→</span>
+          <aside aria-labelledby="jelajahi-top-picks" className="flex min-w-0 flex-wrap items-center justify-between gap-x-4 gap-y-1 rounded-card border border-border border-s-2 border-s-primary bg-surface px-4 py-2 sm:px-5 lg:flex-col lg:items-start lg:py-3">
+            <div className="min-w-0">
+              <h2 id="jelajahi-top-picks" className="text-base leading-tight font-bold">Top Picks</h2>
+              <p className="mt-0.5 text-sm leading-snug text-muted-foreground">Rekomendasi dari profil demo.</p>
+            </div>
+            <Link href={studentAccessHref} className="inline-flex min-h-10 items-center gap-1 rounded-control text-sm font-semibold text-secondary underline-offset-4 hover:underline focus-visible:underline">
+              Masuk atau coba demo <span aria-hidden="true">→</span>
             </Link>
           </aside>
         </Container>

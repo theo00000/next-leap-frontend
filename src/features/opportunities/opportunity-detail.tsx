@@ -54,7 +54,7 @@ export function OpportunityDetail({ opportunity, now }: { opportunity: Opportuni
 
   return (
     <Container className="py-4 md:py-7">
-      <nav aria-label="Jejak navigasi">
+      <nav aria-label="Jejak navigasi" className="hidden md:block">
         <ol className="flex flex-wrap items-baseline gap-x-2.5 text-sm md:gap-x-3">
           <li><Link href="/" className="inline-flex min-h-10 items-center rounded-control text-secondary underline-offset-4 hover:underline focus-visible:underline">Jelajahi</Link></li>
           <li className="flex items-center gap-2.5 md:gap-3">
