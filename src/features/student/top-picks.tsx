@@ -20,6 +20,7 @@ import {
 } from "./demo/model";
 import { useStudentDemo } from "./demo/provider";
 import { recommendOpportunities } from "./demo/recommendations";
+import { StudentBookmarkButton } from "./student-bookmark-button";
 
 function ProfileSummary({ profile }: { profile: StudentProfile }) {
   const { displayName, university, educationLevel, major, semesterRange, interests, preferredCategories } = profile;
@@ -86,7 +87,7 @@ function ProfileSummary({ profile }: { profile: StudentProfile }) {
               aria-label="Kelengkapan profil"
               max={100}
               value={completeness.percent}
-              className="mt-2 block h-2 w-full accent-primary"
+              className="mt-2 block h-2 w-full appearance-none overflow-hidden rounded-full bg-border [&::-moz-progress-bar]:bg-primary [&::-webkit-progress-bar]:bg-border [&::-webkit-progress-value]:bg-primary"
             />
             {missing.length > 0 && (
               <p className="mt-3 text-sm text-muted-foreground">Belum diisi: {missing.join(", ")}.</p>
@@ -94,7 +95,7 @@ function ProfileSummary({ profile }: { profile: StudentProfile }) {
             {!hasRequiredAcademicFields(profile) && (
               <p className="mt-3 text-sm font-semibold">Lengkapi jenjang, jurusan, dan semester untuk melihat rekomendasi.</p>
             )}
-            <ButtonLink href="/onboarding" className="mt-4 w-full">
+            <ButtonLink href="/profile" className="mt-4 w-full">
               Perbarui Minat &amp; Data
             </ButtonLink>
           </div>
@@ -145,7 +146,12 @@ export function TopPicks({ opportunities, now }: { opportunities: PublicOpportun
             >
               {visible.map(({ opportunity, reason }) => (
                 <li key={opportunity.id} className="min-w-0">
-                  <OpportunityCard opportunity={opportunity} now={now} recommendation={ready ? reason : undefined} />
+                  <OpportunityCard
+                    opportunity={opportunity}
+                    now={now}
+                    recommendation={ready ? reason : undefined}
+                    bookmark={<StudentBookmarkButton id={opportunity.id} title={opportunity.title} />}
+                  />
                 </li>
               ))}
             </ul>
@@ -165,6 +171,7 @@ export function TopPicks({ opportunities, now }: { opportunities: PublicOpportun
                 {savedCount > 0 ? `${savedCount} peluang tersimpan di perangkat ini.` : "Belum ada peluang yang kamu simpan."}
               </p>
             </div>
+            <ButtonLink href="/saved" variant="secondary">Lihat peluang tersimpan</ButtonLink>
           </Card>
         </section>
       </Container>

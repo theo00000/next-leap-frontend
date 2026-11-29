@@ -34,7 +34,7 @@ describe("Top Picks", () => {
     expect(screen.getByText("Universitas Reka Nusantara")).toBeVisible();
     expect(screen.getByRole("progressbar", { name: "Kelengkapan profil" })).toHaveValue(83);
     expect(screen.getByText("Belum diisi: semester.")).toBeVisible();
-    expect(screen.getByRole("link", { name: "Perbarui Minat & Data" })).toHaveAttribute("href", "/onboarding");
+    expect(screen.getByRole("link", { name: "Perbarui Minat & Data" })).toHaveAttribute("href", "/profile");
 
     const open = within(screen.getByRole("list", { name: "Daftar peluang terbuka" }));
     expect(open.getByRole("heading", { name: "Kompetisi Ide Kota Teduh" })).toBeVisible();

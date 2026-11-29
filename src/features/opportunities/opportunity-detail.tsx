@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { Button, ButtonLink } from "@/components/ui/button";
-import { Card } from "@/components/ui/card";
 import { Container } from "@/components/ui/container";
+import { StudentBookmarkButton } from "@/features/student/student-bookmark-button";
+import { StudentQualification } from "@/features/student/student-qualification";
 import type { Opportunity } from "./model";
 import {
   OpportunityDeadline,
@@ -93,6 +94,7 @@ export function OpportunityDetail({ opportunity, now }: { opportunity: Opportuni
             price={price}
             funding={opportunity.category === "scholarship" ? opportunity.funding : undefined}
           />
+          <StudentBookmarkButton id={opportunity.id} title={opportunity.title} />
         </header>
         <aside
           aria-label="Pendaftaran"
@@ -126,18 +128,7 @@ export function OpportunityDetail({ opportunity, now }: { opportunity: Opportuni
               </ul>
             </section>
           )}
-          <Card className="space-y-1 bg-surface-hero">
-            <section aria-labelledby="opportunity-qualification">
-              <h2 id="opportunity-qualification" className="text-xl font-bold">Cek kualifikasi</h2>
-              <p>Masuk diperlukan untuk mengecek kualifikasi.</p>
-              <Link
-                href="/#akses-mahasiswa"
-                className="inline-flex min-h-12 items-center font-semibold text-secondary underline"
-              >
-                Info akses mahasiswa
-              </Link>
-            </section>
-          </Card>
+          <StudentQualification opportunity={opportunity} />
           <section aria-labelledby="opportunity-schedule" className="space-y-3">
             <h2 id="opportunity-schedule" className="text-xl font-bold md:text-card-title">Jadwal &amp; tahapan</h2>
             <ol className="divide-y divide-border rounded-card border border-border">

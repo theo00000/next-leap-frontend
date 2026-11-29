@@ -4,6 +4,8 @@ import OpportunityDetailPage from "@/app/(student)/opportunities/[id]/page";
 import type { Opportunity } from "@/features/opportunities/model";
 import { OpportunityCard } from "@/features/opportunities/opportunity-card";
 import { OpportunityDetail } from "@/features/opportunities/opportunity-detail";
+import { createDemoProfile } from "@/features/student/demo/model";
+import { StudentDemoProvider } from "@/features/student/demo/provider";
 
 const now = Date.parse("2026-12-01T09:00:00+07:00");
 
@@ -137,11 +139,12 @@ describe("OpportunityDetail", () => {
         opportunity={{ ...competition, registrationUrl: "https://example.org/daftar" }}
         now={now}
       />,
+      { wrapper: StudentDemoProvider },
     );
 
     expect(screen.getByRole("heading", { name: competition.title, level: 1 })).toBeVisible();
     expect(screen.getByRole("link", { name: "Kembali ke Competition" })).toHaveAttribute("href", "/competition");
-    expect(screen.getByRole("link", { name: "Info akses mahasiswa" })).toHaveAttribute("href", "/#akses-mahasiswa");
+    expect(screen.getByRole("link", { name: "Masuk atau coba demo" })).toHaveAttribute("href", "/login");
     expect(screen.getByText("Berstatus mahasiswa aktif")).toBeVisible();
     expect(screen.getByText("Presentasi final")).toBeVisible();
     expect(screen.getByText("Pendaftaran tidak tersedia untuk peluang contoh.")).toBeVisible();
@@ -149,9 +152,28 @@ describe("OpportunityDetail", () => {
     expect(screen.queryByRole("link", { name: "Daftar" })).not.toBeInTheDocument();
   });
 
+  it("shows demo qualification per criterion without assuming enrollment or documents", () => {
+    const opportunity = { ...competition, requirements: ["Mahasiswa aktif S1", "Transkrip nilai terakhir"] };
+    const profile = { ...createDemoProfile(), educationLevel: "D3" as const };
+
+    render(
+      <StudentDemoProvider adapter={{ load: () => ({ profile, savedIds: [] }), save() {}, clear() {} }}>
+        <OpportunityDetail opportunity={opportunity} now={now} />
+      </StudentDemoProvider>,
+    );
+
+    const qualification = within(screen.getByRole("region", { name: "Cek kualifikasi" }));
+    expect(qualification.getByText(/profil fiktif/)).toBeVisible();
+    expect(qualification.getByText("Belum terpenuhi")).toBeVisible();
+    expect(qualification.getAllByText("Belum dapat dinilai")).toHaveLength(2);
+    expect(qualification.getByRole("link", { name: "Perbarui profil demo" })).toHaveAttribute("href", "/profile");
+    expect(qualification.queryByRole("link", { name: "Masuk atau coba demo" })).not.toBeInTheDocument();
+    expect(qualification.queryByText(/\d+%/)).not.toBeInTheDocument();
+  });
+
   it("only offers HTTPS registration while a real opportunity is accepting registrations", () => {
     const opportunity = { ...competition, isDemo: false, registrationUrl: "https://example.org/daftar" };
-    const { rerender } = render(<OpportunityDetail opportunity={opportunity} now={now} />);
+    const { rerender } = render(<OpportunityDetail opportunity={opportunity} now={now} />, { wrapper: StudentDemoProvider });
     expect(screen.getByRole("link", { name: "Daftar" })).toHaveAttribute("href", opportunity.registrationUrl);
 
     rerender(<OpportunityDetail opportunity={opportunity} now={Date.parse(competition.registrationDeadline)} />);
@@ -166,7 +188,9 @@ describe("OpportunityDetail", () => {
 
 describe("Opportunity detail route", () => {
   it("loads a published opportunity by ID", async () => {
-    render(await OpportunityDetailPage({ params: Promise.resolve({ id: "demo-lomba-ide-kota-teduh" }) }));
+    render(await OpportunityDetailPage({ params: Promise.resolve({ id: "demo-lomba-ide-kota-teduh" }) }), {
+      wrapper: StudentDemoProvider,
+    });
 
     expect(screen.getByRole("heading", { name: "Kompetisi Ide Kota Teduh", level: 1 })).toBeVisible();
     expect(screen.getByRole("button", { name: "Daftar" })).toBeDisabled();

@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -46,7 +46,7 @@ type ProfileDraft = Pick<
 > & { gpa: string };
 
 type FormErrors = Partial<Record<keyof ProfileDraft, string>>;
-type ProfileAction = "complete" | "later" | "skip";
+type ProfileAction = "complete" | "later" | "skip" | "update";
 
 function parseGpa(value: string): number | null | undefined {
   const input = value.trim();
@@ -59,12 +59,18 @@ function parseGpa(value: string): number | null | undefined {
 
 export function StudentProfileForm({
   initialProfile,
+  mode = "onboarding",
+  onCancel,
   onSave,
 }: {
   initialProfile: StudentProfile;
+  mode?: "onboarding" | "profile";
+  onCancel?: () => void;
   onSave: (profile: StudentProfile) => void;
 }) {
   const form = useRef<HTMLFormElement>(null);
+  const heading = useRef<HTMLHeadingElement>(null);
+  const isProfileEdit = mode === "profile";
   const [draft, setDraft] = useState<ProfileDraft>(() => ({
     university: initialProfile.university,
     educationLevel: initialProfile.educationLevel,
@@ -86,6 +92,10 @@ export function StudentProfileForm({
   };
   const progress = getProfileCompleteness(profile);
   const visibleInterests = [...new Set([...interestOptions, ...draft.interests])];
+
+  useEffect(() => {
+    if (isProfileEdit) heading.current?.focus();
+  }, [isProfileEdit]);
 
   function updateDraft<K extends keyof ProfileDraft>(field: K, value: ProfileDraft[K]) {
     setDraft((current) => ({ ...current, [field]: value }));
@@ -126,18 +136,20 @@ export function StudentProfileForm({
     onSave({
       ...profile,
       gpa: gpa === undefined ? initialProfile.gpa : gpa,
-      onboardingCompleted: action === "complete",
+      onboardingCompleted: action === "complete" || (
+        action === "update" && initialProfile.onboardingCompleted && hasRequiredAcademicFields(profile)
+      ),
     });
   }
 
   return (
     <form
       ref={form}
-      aria-label="Onboarding profil demo"
+      aria-label={isProfileEdit ? "Edit profil demo" : "Onboarding profil demo"}
       noValidate
       onSubmit={(event) => {
         event.preventDefault();
-        save("complete");
+        save(isProfileEdit ? "update" : "complete");
       }}
     >
       <div className="border-b border-border bg-surface-hero">
@@ -146,11 +158,17 @@ export function StudentProfileForm({
             <div className="flex flex-wrap items-start justify-between gap-4">
               <div className="max-w-2xl">
                 <p className="text-sm font-semibold text-muted-foreground">Profil mahasiswa demo</p>
-                <h1 className="mt-2 text-section-mobile leading-tight font-bold md:text-section">
-                  Selamat Datang di Next Leap
+                <h1
+                  ref={heading}
+                  tabIndex={isProfileEdit ? -1 : undefined}
+                  className="mt-2 text-section-mobile leading-tight font-bold md:text-section"
+                >
+                  {isProfileEdit ? "Edit profil demo" : "Selamat Datang di Next Leap"}
                 </h1>
               </div>
-              <Button variant="secondary" onClick={() => save("later")}>Simpan &amp; Lanjut Nanti</Button>
+              {!isProfileEdit && (
+                <Button variant="secondary" onClick={() => save("later")}>Simpan &amp; Lanjut Nanti</Button>
+              )}
             </div>
             <p className="mt-4 max-w-2xl text-muted-foreground">
               Isi data akademik dan minat untuk melihat rekomendasi Top Picks. Gunakan data fiktif untuk profil demo ini.
@@ -197,7 +215,7 @@ export function StudentProfileForm({
                 <Select
                   label="Jenjang pendidikan"
                   name="educationLevel"
-                  required
+                  required={!isProfileEdit}
                   value={draft.educationLevel}
                   error={errors.educationLevel}
                   onChange={(event) => {
@@ -212,7 +230,7 @@ export function StudentProfileForm({
                   label="Jurusan atau program studi"
                   name="major"
                   placeholder="Contoh: Sistem Informasi"
-                  required
+                  required={!isProfileEdit}
                   value={draft.major}
                   error={errors.major}
                   onChange={(event) => updateDraft("major", event.currentTarget.value)}
@@ -220,7 +238,7 @@ export function StudentProfileForm({
                 <Select
                   label="Rentang semester"
                   name="semesterRange"
-                  required
+                  required={!isProfileEdit}
                   value={draft.semesterRange}
                   error={errors.semesterRange}
                   onChange={(event) => {
@@ -314,16 +332,23 @@ export function StudentProfileForm({
           {Object.values(errors).some(Boolean) && (
             <p role="alert" className="text-sm font-semibold">Periksa isian yang ditandai sebelum menyimpan.</p>
           )}
-          <div className="flex flex-col gap-2 sm:items-start">
-            <Button type="submit">Simpan &amp; Lihat Rekomendasi Top Picks</Button>
-            <button
-              type="button"
-              onClick={() => save("skip")}
-              className="min-h-12 text-sm font-semibold text-secondary underline underline-offset-4"
-            >
-              Lewati dulu, atur nanti di profil
-            </button>
-          </div>
+          {isProfileEdit ? (
+            <div className="flex flex-wrap gap-3">
+              <Button type="submit">Simpan perubahan</Button>
+              {onCancel && <Button variant="secondary" onClick={onCancel}>Batal</Button>}
+            </div>
+          ) : (
+            <div className="flex flex-col gap-2 sm:items-start">
+              <Button type="submit">Simpan &amp; Lihat Rekomendasi Top Picks</Button>
+              <button
+                type="button"
+                onClick={() => save("skip")}
+                className="min-h-12 text-sm font-semibold text-secondary underline underline-offset-4"
+              >
+                Lewati dulu, atur nanti di profil
+              </button>
+            </div>
+          )}
           <Link href="/login#informasi-legal" className="inline-flex min-h-10 items-center text-sm text-secondary underline">
             Syarat &amp; Ketentuan dan Kebijakan Privasi
           </Link>
