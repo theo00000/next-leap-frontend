@@ -26,7 +26,13 @@ export function OpportunityPoster({
       <div className="absolute inset-x-3 top-3 flex flex-wrap items-start justify-between gap-2">
         <Badge variant={category}>{CATEGORY_LABELS[category]}</Badge>
         {registration?.status === "urgent" && (
-          <Badge variant="deadline">{registration.deadlineLabel}</Badge>
+          <Badge variant="deadline">
+            <svg aria-hidden="true" focusable="false" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" className="size-3.5 shrink-0">
+              <circle cx="8" cy="8" r="5.5" />
+              <path d="M8 5v3l2 1.25" />
+            </svg>
+            {registration.deadlineLabel}
+          </Badge>
         )}
         {registration?.status === "closed" && (
           <Badge variant="closed">{registration.deadlineLabel}</Badge>

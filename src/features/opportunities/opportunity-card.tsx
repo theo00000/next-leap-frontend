@@ -44,46 +44,47 @@ export function OpportunityCard({
         <div className="mb-3">
           <OpportunityPoster opportunity={opportunity} registration={registration} sizes={cardPosterSizes} />
         </div>
-        <p className="mb-1 text-xs leading-relaxed font-semibold text-muted-foreground wrap-anywhere">
+        <p className="mb-1 text-sm leading-snug font-medium text-muted-foreground wrap-anywhere">{opportunity.organizer}</p>
+        <h3 className="mb-1 line-clamp-2 text-xl leading-tight font-bold wrap-anywhere">{opportunity.title}</h3>
+        <p className="mb-2 text-xs leading-relaxed text-muted-foreground wrap-anywhere">
           {mode === "preview" && previewMetadata ? previewMetadata : opportunityMetadata(opportunity)}
         </p>
-        <h3 className="mb-1 line-clamp-2 text-xl leading-tight font-bold wrap-anywhere">{opportunity.title}</h3>
-        <p className="mb-3 text-sm leading-snug text-muted-foreground wrap-anywhere">{opportunity.organizer}</p>
-        <div className="opportunity-card-deadline mt-auto mb-2 border-t border-border pt-2.5 [&_time]:block">
+        <div className="mb-2">
           {registration
             ? <OpportunityDeadline deadline={opportunity.registrationDeadline} />
             : <p className="text-sm text-muted-foreground">Tenggat belum diisi</p>}
         </div>
-        <div className="min-w-0 wrap-anywhere">
-          <OpportunityPricing
-            price={price}
-            funding={opportunity.category === "scholarship" ? opportunity.funding : undefined}
-          />
-          {mode === "preview" && opportunity.category !== "scholarship" && !price && (
-            <p className="text-sm text-muted-foreground">Biaya belum diisi atau belum valid</p>
-          )}
-        </div>
-        <div className="min-w-0 wrap-anywhere">
-          {opportunity.isDemo && <p className="mt-2 text-xs font-semibold text-muted-foreground">Peluang contoh</p>}
+        <div className="min-w-0 space-y-2 wrap-anywhere">
+          {opportunity.isDemo && <p className="text-xs font-semibold text-muted-foreground">Peluang contoh</p>}
           {mode === "public" && recommendation && (
-            <p className="mt-3 rounded-control border-s-2 border-primary bg-match-surface px-3 py-2 text-sm leading-snug text-foreground">
+            <p className="rounded-control border-s-2 border-primary bg-match-surface px-3 py-2 text-sm leading-snug text-foreground">
               {recommendation}
             </p>
           )}
         </div>
-        {mode === "public" && (
-          <div className="mt-3 flex flex-wrap items-center gap-2 pb-0.5">
-            <ButtonLink
-              className="opportunity-card-action min-w-0 flex-1"
-              variant="secondary"
-              href={`/opportunities/${encodeURIComponent(opportunity.id)}`}
-              aria-label={`Lihat detail ${opportunity.title}`}
-            >
-              Lihat detail
-            </ButtonLink>
-            {bookmark}
+        <div className="opportunity-card-footer mt-auto pt-3">
+          <div className="flex min-w-0 flex-wrap items-end justify-between gap-x-3 gap-y-2 border-t border-border pt-3">
+            <div className="min-w-0 flex-[1_1_8rem] self-start wrap-anywhere">
+              <OpportunityPricing price={price} funding={opportunity.category === "scholarship" ? opportunity.funding : undefined} />
+              {mode === "preview" && opportunity.category !== "scholarship" && !price && (
+                <p className="text-sm text-muted-foreground">Biaya belum diisi atau belum valid</p>
+              )}
+            </div>
+            {mode === "public" && (
+              <div className="ms-auto flex max-w-full flex-wrap items-center justify-end gap-2">
+                {bookmark}
+                <ButtonLink
+                  className="opportunity-card-action rounded-primary! px-3! text-sm!"
+                  variant="secondary"
+                  href={`/opportunities/${encodeURIComponent(opportunity.id)}`}
+                  aria-label={`Lihat detail ${opportunity.title}`}
+                >
+                  Lihat detail
+                </ButtonLink>
+              </div>
+            )}
           </div>
-        )}
+        </div>
       </Card>
     </article>
   );

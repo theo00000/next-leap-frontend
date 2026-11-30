@@ -16,7 +16,7 @@ const demoLinks = [
 export function StudentAccountActions() {
   const pathname = usePathname();
   const router = useRouter();
-  const { active, exitDemo } = useStudentDemo();
+  const { active, exitDemo, profile } = useStudentDemo();
 
   if (!active) {
     return (
@@ -29,9 +29,12 @@ export function StudentAccountActions() {
     );
   }
 
+  const initials = profile.displayName.trim().split(/\s+/u).slice(0, 2).map((word) => word[0]).join("").toUpperCase();
+
   return (
     <details key={pathname} className="group relative z-20">
-      <summary className="flex min-h-12 cursor-pointer list-none items-center gap-2 rounded-control border border-transparent bg-match-surface px-3 text-sm font-bold motion-safe:transition-colors hover:border-control-border group-open:border-control-border [&::-webkit-details-marker]:hidden">
+      <summary className="flex min-h-12 cursor-pointer list-none items-center gap-2 rounded-full border border-border bg-surface ps-1.5 pe-3 text-sm font-semibold motion-safe:transition-colors hover:border-control-border group-open:border-control-border [&::-webkit-details-marker]:hidden">
+        <span aria-hidden="true" className="grid size-8 shrink-0 place-items-center rounded-full border border-secondary/25 bg-match-surface font-heading text-sm font-bold text-foreground">{initials}</span>
         Mode demo <span aria-hidden="true">▾</span>
       </summary>
       <div className="absolute end-0 top-full mt-2 w-56 rounded-card border border-border bg-surface p-2 shadow-floating">
