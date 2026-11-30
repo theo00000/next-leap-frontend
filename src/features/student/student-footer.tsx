@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Container } from "@/components/ui/container";
 import { categoryLinks, studentAccessHref } from "./student-links";
+import { StudentWordmark } from "./student-wordmark";
 
 const footerLink = "inline-flex min-h-10 items-center rounded-control text-sm text-muted-foreground underline-offset-4 hover:text-secondary hover:underline focus-visible:text-secondary focus-visible:underline";
 
@@ -10,9 +11,8 @@ export function StudentFooter() {
       <Container className="py-8 md:py-10">
         <div className="grid grid-cols-2 gap-x-5 gap-y-6 md:grid-cols-4 md:gap-x-6 lg:gap-x-8">
           <div className="col-span-2 md:col-span-1">
-            <Link href="/" className="inline-flex min-h-10 items-center gap-2 rounded-control font-heading text-lead font-bold tracking-tight">
-              <span aria-hidden="true" className="grid size-8 shrink-0 place-items-center rounded-control bg-primary font-semibold text-on-primary shadow-tactile">NL</span>
-              Next Leap
+            <Link href="/" className="inline-flex min-h-10 max-w-full items-center rounded-control">
+              <StudentWordmark />
             </Link>
             <p className="mt-2 max-w-72 text-sm leading-relaxed text-muted-foreground">
               Temukan kompetisi, beasiswa, dan program pengembangan keterampilan untuk mahasiswa.

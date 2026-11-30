@@ -14,7 +14,7 @@ export function StudentHeader() {
         Lewati ke konten utama
       </a>
       <Container className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-2 gap-y-1 py-2 lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] lg:gap-x-4 lg:py-3.5">
-        <Link href="/" aria-label="Next Leap" className="inline-flex min-h-12 w-fit items-center rounded-control">
+        <Link href="/" aria-label="Next Leap" className="inline-flex min-h-12 w-fit max-w-full items-center rounded-control">
           <StudentWordmark />
         </Link>
         <StudentNavigation />
