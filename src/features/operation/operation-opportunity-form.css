@@ -1,0 +1,4 @@
+.operation-form-fields label:has(+ :is([required], [aria-required="true"]))::after {
+  content: " *" / "";
+  font-weight: 700;
+}
